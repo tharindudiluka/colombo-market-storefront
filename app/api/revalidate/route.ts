@@ -3,13 +3,13 @@ import { revalidateTag } from "next/cache";
 
 export const runtime = "nodejs";
 
-// Keep broad tags (such as "collection") unavailable to this targeted endpoint.
-const allowedTags = new Set(["navigation", "main-menu", "ponni-reis"]);
+// Keep broad tags (such as "collection" or "product") unavailable to this targeted endpoint.
+const allowedTags = new Set(["navigation", "main-menu", "ponni-reis", "categories-page"]);
 
 function isAllowedTag(tag: unknown): tag is string {
-  // Product handles only: no broad product tag, paths, query strings or other namespaces.
+  // Single product or single collection handles only: no broad tag, paths, query strings or other namespaces.
   return typeof tag === "string" && tag.length <= 256 &&
-    (allowedTags.has(tag) || /^product:[a-z0-9]+(?:-[a-z0-9]+)*$/.test(tag));
+    (allowedTags.has(tag) || /^(?:product|collection):[a-z0-9]+(?:-[a-z0-9]+)*$/.test(tag));
 }
 
 function json(body: Record<string, unknown>, status = 200) {

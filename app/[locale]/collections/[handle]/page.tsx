@@ -71,7 +71,8 @@ async function getCollection(
     const data: CollectionByHandleResult = await shopifyFetch<CollectionByHandleResult>({
       query: collectionByHandleQuery,
       variables: { handle, first: all ? FETCH_BATCH : 1, after, language, filters, ...sortOption },
-      tags: ["collection", handle],
+      // collection:<handle> is the tag the targeted /api/revalidate accepts; only well-formed handles get one.
+      tags: ["collection", handle, ...(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(handle) ? [`collection:${handle}`] : [])],
     });
     if (!data.collection) return null;
     collection ??= data.collection;

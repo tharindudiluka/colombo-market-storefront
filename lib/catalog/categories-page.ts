@@ -70,6 +70,46 @@ export async function getCategoryDirectory(entries: NavigationEntry[], language:
   });
 }
 
+type ExtraProbe = { id: string; title: string; products: NonNullable<CollectionProbe>["products"] } | null;
+
+/**
+ * Cards for collections that are not menu departments (config/directory-extras.ts), from one Storefront request.
+ * Collections that do not exist or contain no products are dropped, so the directory never links to an empty page.
+ */
+export async function getExtraCategoryCards(handles: readonly string[], language: LanguageCode): Promise<CategoryCard[]> {
+  const valid = handles.filter(safe);
+  if (!valid.length) return [];
+  const fields = valid.map(
+    (handle, i) => `e${i}: collection(handle: "${handle}") { id title products(first: 100, sortKey: BEST_SELLING) { pageInfo { hasNextPage } nodes { id availableForSale featuredImage { url altText } } } }`,
+  );
+  try {
+    const data = await shopifyFetch<Record<string, ExtraProbe>>({
+      query: `query ExtraCategoryCards($language: LanguageCode) @inContext(country: DE, language: $language) { ${fields.join("\n")} }`,
+      variables: { language },
+      tags: ["collection", "categories-page", ...valid.map((handle) => `collection:${handle}`)],
+    });
+    return valid.flatMap((handle, i) => {
+      const probe = data[`e${i}`];
+      const nodes = probe?.products.nodes ?? [];
+      if (!probe || !nodes.length) return [];
+      const withImage = nodes.filter((n) => n.featuredImage);
+      const ordered = [...withImage.filter((n) => n.availableForSale), ...withImage.filter((n) => !n.availableForSale)];
+      return [
+        {
+          id: probe.id,
+          title: probe.title,
+          handle,
+          productCount: probe.products.pageInfo?.hasNextPage ? null : nodes.length,
+          images: ordered.slice(0, 3).map((n) => ({ url: n.featuredImage!.url, alt: n.featuredImage!.altText ?? "" })),
+          subs: [],
+        },
+      ];
+    });
+  } catch {
+    return [];
+  }
+}
+
 const productFields = `id vendor handle title productType tags availableForSale
   variants(first: 2) { nodes { id title availableForSale price { amount currencyCode } compareAtPrice { amount currencyCode } } }
   featuredImage { url altText width height }

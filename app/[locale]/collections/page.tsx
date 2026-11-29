@@ -7,7 +7,8 @@ import { SriLankaDiscover } from "@/components/collections/SriLankaDiscover";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { categoryImages } from "@/config/category-images";
-import { getCategoryDirectory } from "@/lib/catalog/categories-page";
+import { extraDirectoryHandles } from "@/config/directory-extras";
+import { getCategoryDirectory, getExtraCategoryCards } from "@/lib/catalog/categories-page";
 import { getSriLankaCollection } from "@/lib/catalog/sri-lanka-collection";
 import { getNavigationEntries } from "@/lib/shopify/navigation";
 import type { LanguageCode } from "@/lib/shopify/types";
@@ -31,7 +32,14 @@ export default async function CollectionsIndexPage({ params }: { params: Promise
   const entries = await getNavigationEntries(language);
   // Two batched Storefront requests: the department directory (menu-driven, counts and photos included) and the
   // live Sri Lankan collection. Both reuse the existing cache tags.
-  const [directory, sriLanka] = await Promise.all([getCategoryDirectory(entries, language), getSriLankaCollection(language)]);
+  const [menuDirectory, extras, sriLanka] = await Promise.all([
+    getCategoryDirectory(entries, language),
+    getExtraCategoryCards(extraDirectoryHandles, language),
+    getSriLankaCollection(language),
+  ]);
+  // Extra collections (for example incense) follow the menu departments and never duplicate one of them.
+  const menuHandles = new Set(menuDirectory.map((category) => category.handle));
+  const directory = [...menuDirectory, ...extras.filter((extra) => !menuHandles.has(extra.handle))];
 
   const categories: BrowserCategory[] = directory.map((category) => ({
     id: category.id,
