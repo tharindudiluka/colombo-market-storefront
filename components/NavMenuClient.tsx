@@ -1,6 +1,7 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { AyurvedaIcon } from "@/components/AyurvedaIcon";
 import { KumaioIcon } from "@/components/KumaioIcon";
 import { promoCollectionHandles } from "@/config/collections";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -8,6 +9,7 @@ import type { NavigationEntry } from "@/lib/shopify/navigation";
 
 // The Kumaio brand link carries the brand mark in front of its label.
 const kumaioHref = `/collections/${promoCollectionHandles.kumaio}`;
+const ayurvedaHref = `/collections/${promoCollectionHandles.ayurveda}`;
 
 function containsPath(entry: NavigationEntry, pathname: string): boolean {
   return entry.href === pathname || entry.children.some((child) => containsPath(child, pathname));
@@ -88,6 +90,7 @@ function SubmenuEntry({ entry, pathname }: { entry: NavigationEntry; pathname: s
 }
 
 function TopLevelEntry({ entry, pathname }: { entry: NavigationEntry; pathname: string }) {
+  const locale = useLocale();
   const active = containsPath(entry, pathname);
   const hasChildren = entry.children.length > 0;
   const itemClassName = `flex h-full items-center gap-2 border-b-2 px-6 font-navigation text-sm font-medium leading-5 tracking-[0.02em] antialiased [text-rendering:optimizeLegibility] whitespace-nowrap transition-colors duration-150 hover:border-brand-teal-dark hover:bg-brand-teal-dark hover:text-white focus-visible:bg-brand-teal-dark focus-visible:text-white focus-visible:outline-2 focus-visible:outline-brand-teal ${
@@ -104,6 +107,8 @@ function TopLevelEntry({ entry, pathname }: { entry: NavigationEntry; pathname: 
           className={itemClassName}
         >
           {entry.href === kumaioHref && <KumaioIcon className="h-[18px] w-[18px] shrink-0" />}
+          {/* English labels are longer: at the narrowest desktop width (xl up to 1365px) the icon yields so the nav stays on one row. */}
+          {entry.href === ayurvedaHref && <AyurvedaIcon className={`h-[18px] w-[18px] shrink-0 ${locale === "en" ? "max-[1365px]:hidden" : ""}`} />}
           <span>{entry.title}</span>
           {hasChildren && <DownCaret />}
         </Link>

@@ -1,3 +1,4 @@
+import { AyurvedaIcon } from "@/components/AyurvedaIcon";
 import { HomepageCategoryIcon } from "@/components/HomepageCategoryIcon";
 import { KumaioIcon } from "@/components/KumaioIcon";
 import type { MobileNavigationIconName } from "@/config/mobile-navigation";
@@ -20,6 +21,8 @@ export function MobileNavIcon({ name, className }: { name: MobileNavigationIconN
       return <svg {...props}><path d="M12 21V9" /><path d="M12 8.5c-1.4-1.3-1.4-3.7 0-5.5 1.4 1.8 1.4 4.2 0 5.5Z" /><path d="M12 13c-3.2 0-4.8-2-4.8-4.5 3.1 0 4.8 1.8 4.8 4.5ZM12 13c3.2 0 4.8-2 4.8-4.5-3.1 0-4.8 1.8-4.8 4.5Z" /><path d="M12 18c-3.2 0-4.8-2-4.8-4.5 3.1 0 4.8 1.8 4.8 4.5ZM12 18c3.2 0 4.8-2 4.8-4.5-3.1 0-4.8 1.8-4.8 4.5Z" /></svg>;
     case "kumaio":
       return <KumaioIcon className={className} />;
+    case "ayurveda":
+      return <AyurvedaIcon className={className} />;
     default:
       return <HomepageCategoryIcon name={name} className={className} />;
   }

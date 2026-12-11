@@ -3,4 +3,6 @@
  * Only handles live here: title, product count and photos always come from the live Shopify collection, and a
  * collection that is missing or has no products is simply not shown.
  */
-export const extraDirectoryHandles = ["incense-stick-agarbatti"] as const;
+import { promoCollectionHandles } from "@/config/collections";
+
+export const extraDirectoryHandles = ["incense-stick-agarbatti", promoCollectionHandles.ayurveda] as const;

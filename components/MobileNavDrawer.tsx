@@ -33,7 +33,7 @@ function MobileEntry({ entry, pathname, searching, onNavigate, depth = 0 }: {
   const icon = mobileNavigationIcons[entry.href] ?? "store";
   const isOffers = entry.href === "/collections/angebote";
   const current = entry.href === pathname;
-  const label = icon === "kumaio" ? t("kumaioMobile") : entry.title;
+  const label = icon === "kumaio" ? t("kumaioMobile") : icon === "ayurveda" ? t("ayurveda") : entry.title;
   const title = <>{depth === 0 && <span aria-hidden="true" className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${isOffers ? "bg-brand-terracotta/10 text-brand-terracotta" : "bg-brand-cream text-brand-teal"}`}>
     <MobileNavIcon name={icon} className="h-6 w-6" />
   </span>}<span className="min-w-0 flex-1 text-balance">{label}</span></>;

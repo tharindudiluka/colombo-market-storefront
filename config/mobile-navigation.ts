@@ -1,6 +1,6 @@
 import type { HomepageCategoryIconName } from "@/components/HomepageCategoryIcon";
 
-export type MobileNavigationIconName = HomepageCategoryIconName | "riceBowl" | "pulses" | "wheat" | "kumaio";
+export type MobileNavigationIconName = HomepageCategoryIconName | "riceBowl" | "pulses" | "wheat" | "kumaio" | "ayurveda";
 
 // Keyed by collection path (stable across menu rebuilds and identical in DE and EN), not by Shopify menu item id.
 export const mobileNavigationIcons: Partial<Record<string, MobileNavigationIconName>> = {
@@ -13,4 +13,5 @@ export const mobileNavigationIcons: Partial<Record<string, MobileNavigationIconN
   "/collections/frozen-food": "snowflake",
   "/collections/angebote": "tag",
   "/collections/kumaio-bio-produkte-aus-sri-lanka": "kumaio",
+  "/collections/ayurvedische-produkte": "ayurveda",
 };

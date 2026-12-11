@@ -20,6 +20,8 @@ export const promoCollectionHandles = {
   // Daily Delight products. Point back to it once the dedicated collection is populated.
   dailyDelight: "frozen-food",
   kumaio: "kumaio-bio-produkte-aus-sri-lanka",
+  // Rule-based collection: products tagged "ayurvedic" (only products the manufacturer labels Ayurvedic).
+  ayurveda: "ayurvedische-produkte",
 } as const;
 
 /** Stable high-level footer destinations; does not replicate the main menu. */

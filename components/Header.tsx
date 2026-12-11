@@ -9,7 +9,7 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { WishlistHeaderButton } from "@/components/wishlist/WishlistHeaderButton";
 import { collectionHandles, promoCollectionHandles } from "@/config/collections";
 import { site } from "@/config/site";
-import { getLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { getNavigationEntries } from "@/lib/shopify/navigation";
 
 export async function Header() {
@@ -19,9 +19,14 @@ export async function Header() {
   // Shopify menu. It sits before "Angebote", or at the end if that entry is absent. Only the header uses this list.
   const kumaioHref = `/collections/${promoCollectionHandles.kumaio}`;
   const offersIndex = menuEntries.findIndex((entry) => entry.href === `/collections/${collectionHandles.weeklySpecials}`);
-  const entries = menuEntries.some((entry) => entry.href === kumaioHref)
-    ? menuEntries
-    : [...menuEntries.slice(0, offersIndex < 0 ? menuEntries.length : offersIndex), { id: "brand-kumaio", title: "Kumaio", href: kumaioHref, children: [] }, ...(offersIndex < 0 ? [] : menuEntries.slice(offersIndex))];
+  // The Ayurvedic Products link is injected the same way (translated label), right after Kumaio.
+  const ayurvedaHref = `/collections/${promoCollectionHandles.ayurveda}`;
+  const t = await getTranslations("nav");
+  const injected = [
+    { id: "brand-kumaio", title: "Kumaio", href: kumaioHref, children: [] },
+    { id: "category-ayurveda", title: t("ayurvedaShort"), href: ayurvedaHref, children: [] },
+  ].filter((extra) => !menuEntries.some((entry) => entry.href === extra.href));
+  const entries = [...menuEntries.slice(0, offersIndex < 0 ? menuEntries.length : offersIndex), ...injected, ...(offersIndex < 0 ? [] : menuEntries.slice(offersIndex))];
   return (
     <header className="storefront-header sticky top-0 z-40 bg-white shadow-sm">
       <div className="storefront-header-row mx-auto flex max-w-[var(--layout-max-width)] items-center gap-3 px-4 py-3 sm:gap-6 lg:h-[var(--layout-header-height)] lg:px-[var(--layout-page-padding)] lg:py-[var(--layout-header-padding)]">

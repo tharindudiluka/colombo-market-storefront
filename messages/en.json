@@ -35,6 +35,8 @@
     "noCategoryMatches": "No categories match your search.",
     "aboutUs": "About Us",
     "kumaioMobile": "Kumaio – Organic Products from Sri Lanka",
+    "ayurveda": "Ayurvedic Products",
+    "ayurvedaShort": "Ayurveda",
     "contact": "Contact",
     "angebote": "Offers",
     "gewurze": "Spices",
@@ -160,7 +162,8 @@
       "snacks-suesses": "Savoury snacks, coconut chips, biscuits, sweets and tea.",
       "frozen-food": "Roti, paratha, samosas and frozen vegetables.",
       "angebote": "Current offers and reduced products.",
-      "incense-stick-agarbatti": "Masala incense sticks (agarbatti) by Heera in several fragrances."
+      "incense-stick-agarbatti": "Masala incense sticks (agarbatti) by Heera in several fragrances.",
+      "ayurvedische-produkte": "Balm and toothpaste that the manufacturer expressly describes as Ayurvedic."
     },
     "sriLanka": {
       "title": "Discover Sri Lanka",
